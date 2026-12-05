@@ -611,8 +611,13 @@ class Player:
                 await self.create_property_future(prop, lambda x: value == x)
                 return True
         except asyncio.TimeoutError:
+            current_value = getattr(self, prop, "<missing>")
             _LOGGER.error(
-                "Timed out (%s) waiting for %s to have value %s", timeout, prop, value
+                "Timed out (%s) waiting for %s to have value %s (current: %s)",
+                timeout,
+                prop,
+                value,
+                current_value,
             )
             return False
 
